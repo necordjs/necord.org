@@ -65,7 +65,7 @@ if (ExecutionEnvironment.canUseDOM) {
 			}
 		},
 		guiOptions: {
-			consentModal: { layout: 'box inline', position: 'bottom left' }
+			consentModal: { layout: 'box inline', position: 'bottom right' }
 		},
 		language: {
 			default: locale,
