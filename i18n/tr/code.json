@@ -556,5 +556,61 @@
   "theme.SearchModal.footer.backToSearchText": {
     "message": "Back to search",
     "description": "The back to search text for footer"
+  },
+  "cookieConsent.accept": {
+    "message": "Accept",
+    "description": "The button that accepts all cookies"
+  },
+  "cookieConsent.reject": {
+    "message": "Reject",
+    "description": "The button that rejects all optional cookies"
+  },
+  "cookieConsent.banner.title": {
+    "message": "Can we use analytics cookies?",
+    "description": "The title of the cookie banner"
+  },
+  "cookieConsent.banner.description": {
+    "message": "They show us which pages of the docs people read, so we know what to improve. Google Analytics and Yandex Metrica stay off until you accept, and you can change your choice at any time in the footer.",
+    "description": "The text of the cookie banner"
+  },
+  "cookieConsent.banner.settings": {
+    "message": "Settings",
+    "description": "The button in the cookie banner that opens the cookie settings"
+  },
+  "cookieConsent.settings.title": {
+    "message": "Cookie settings",
+    "description": "The title of the cookie settings"
+  },
+  "cookieConsent.settings.save": {
+    "message": "Save",
+    "description": "The button that saves the cookie settings"
+  },
+  "cookieConsent.settings.close": {
+    "message": "Close",
+    "description": "The ARIA label of the button that closes the cookie settings"
+  },
+  "cookieConsent.necessary.title": {
+    "message": "Necessary",
+    "description": "The title of the necessary cookies category"
+  },
+  "cookieConsent.necessary.description": {
+    "message": "Remembers the choice you make here, your language and site theme, the announcements you closed and your recent searches.",
+    "description": "The description of the necessary cookies category"
+  },
+  "cookieConsent.analytics.title": {
+    "message": "Analytics",
+    "description": "The title of the analytics cookies category"
+  },
+  "cookieConsent.analytics.description": {
+    "message": "Google Analytics and Yandex Metrica count visits and show us which pages are read. Yandex Metrica can also record scrolling, clicks and mouse movements on the page. They use the _ga, _ga_* and _ym_* cookies, which last up to 2 years. {link} · {yandexLink}",
+    "description": "The description of the analytics cookies category. {link} is cookieConsent.analytics.link, {yandexLink} is cookieConsent.analytics.yandexLink"
+  },
+  "cookieConsent.analytics.link": {
+    "message": "How Google uses this data",
+    "description": "The link to the Google page about data usage in the analytics category"
+  },
+  "cookieConsent.analytics.yandexLink": {
+    "message": "How Yandex uses this data",
+    "description": "The link to the Yandex page about data usage in the analytics category"
   }
 }
