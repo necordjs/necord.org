@@ -556,5 +556,61 @@
   "theme.SearchModal.footer.backToSearchText": {
     "message": "crwdns4744:0crwdne4744:0",
     "description": "The back to search text for footer"
+  },
+  "cookieConsent.accept": {
+    "message": "crwdns11505:0crwdne11505:0",
+    "description": "The button that accepts all cookies"
+  },
+  "cookieConsent.reject": {
+    "message": "crwdns11507:0crwdne11507:0",
+    "description": "The button that rejects all optional cookies"
+  },
+  "cookieConsent.banner.title": {
+    "message": "crwdns11509:0crwdne11509:0",
+    "description": "The title of the cookie banner"
+  },
+  "cookieConsent.banner.description": {
+    "message": "crwdns11511:0crwdne11511:0",
+    "description": "The text of the cookie banner"
+  },
+  "cookieConsent.banner.settings": {
+    "message": "crwdns11513:0crwdne11513:0",
+    "description": "The button in the cookie banner that opens the cookie settings"
+  },
+  "cookieConsent.settings.title": {
+    "message": "crwdns11515:0crwdne11515:0",
+    "description": "The title of the cookie settings"
+  },
+  "cookieConsent.settings.save": {
+    "message": "crwdns11517:0crwdne11517:0",
+    "description": "The button that saves the cookie settings"
+  },
+  "cookieConsent.settings.close": {
+    "message": "crwdns11519:0crwdne11519:0",
+    "description": "The ARIA label of the button that closes the cookie settings"
+  },
+  "cookieConsent.necessary.title": {
+    "message": "crwdns11521:0crwdne11521:0",
+    "description": "The title of the necessary cookies category"
+  },
+  "cookieConsent.necessary.description": {
+    "message": "crwdns11523:0crwdne11523:0",
+    "description": "The description of the necessary cookies category"
+  },
+  "cookieConsent.analytics.title": {
+    "message": "crwdns11525:0crwdne11525:0",
+    "description": "The title of the analytics cookies category"
+  },
+  "cookieConsent.analytics.description": {
+    "message": "crwdns11527:0{link}crwdnd11527:0{yandexLink}crwdne11527:0",
+    "description": "The description of the analytics cookies category. {link} is cookieConsent.analytics.link, {yandexLink} is cookieConsent.analytics.yandexLink"
+  },
+  "cookieConsent.analytics.link": {
+    "message": "crwdns11529:0crwdne11529:0",
+    "description": "The link to the Google page about data usage in the analytics category"
+  },
+  "cookieConsent.analytics.yandexLink": {
+    "message": "crwdns11531:0crwdne11531:0",
+    "description": "The link to the Yandex page about data usage in the analytics category"
   }
 }
