@@ -27,8 +27,38 @@ html {
 	.footer__links {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-		column-gap: var(--gap);
+		column-gap: 0; /* the columns have their own padding */
 		row-gap: calc(var(--gap) * 1.5);
+	}
+
+	/* Long labels wrap on mobile instead of running out of the column */
+	.footer__link-item {
+		max-width: 100%;
+	}
+
+	/* Muted until the pointer or the keyboard focus is on them */
+	.footer__logos {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		margin-top: 0.25rem;
+
+		img {
+			height: 24px;
+		}
+
+		a {
+			display: flex;
+			opacity: 0.5;
+			filter: grayscale(1);
+			transition: opacity 0.2s, filter 0.2s;
+
+			&:hover,
+			&:focus-visible {
+				opacity: 1;
+				filter: none;
+			}
+		}
 	}
 }
 

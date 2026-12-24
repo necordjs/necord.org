@@ -361,6 +361,16 @@ const config: Config = {
 							html: `<a href="https://opencollective.com/necord" target="_blank"><img src="https://opencollective.com/necord/backers.svg?width=500" alt="Backers" /></a>`
 						}
 					]
+				},
+				{
+					title: 'Powered by',
+					items: [
+						{
+							className: 'footer__logos',
+							html: `<a href="https://crowdin.com" target="_blank" rel="noopener noreferrer" title="Crowdin"><img class="dark:hidden" src="/img/powered-by/crowdin-dark.svg" alt="Crowdin" height="24" loading="lazy" /><img class="hidden dark:block" src="/img/powered-by/crowdin-white.svg" alt="Crowdin" height="24" loading="lazy" /></a>
+<a href="https://pages.cloudflare.com" target="_blank" rel="noopener noreferrer" title="Cloudflare Pages"><img src="/img/powered-by/cloudflare.svg" alt="Cloudflare Pages" height="24" loading="lazy" /></a>`
+						}
+					]
 				}
 			],
 			logo: {
