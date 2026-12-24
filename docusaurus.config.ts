@@ -14,6 +14,25 @@ const isGHPages = process.env.DEPLOY_TARGET === 'gh-pages';
 
 const copyright = `Copyright © 2021—${new Date().getFullYear()} • Built by <a target="_blank" href="https://github.com/SocketSomeone">Alexey Filippov</a> and <a target="_blank" href="https://github.com/SocketSomeone/necord/graphs/contributors">Others</a> with 💖`;
 
+// Stays inert as `text/plain` until the visitor accepts analytics in the cookie banner,
+// see src/client-modules/cookie-consent.ts. The `googleTagManager` option of the preset
+// cannot be used instead, as it loads GTM for everyone.
+const googleTagManager = {
+	tagName: 'script',
+	attributes: {
+		type: 'text/plain',
+		'data-category': 'analytics'
+	},
+	innerHTML: `window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P29SVPM');`
+};
+
 const config: Config = {
 	title: 'Necord',
 	titleDelimiter: '|',
@@ -85,6 +104,7 @@ const config: Config = {
 					customCss: [
 						require.resolve('./src/css/admonition.scss'),
 						require.resolve('./src/css/algolia.scss'),
+						require.resolve('./src/css/cookie-consent.scss'),
 						require.resolve('./src/css/custom.scss'),
 						require.resolve('./src/css/font.scss'),
 						require.resolve('./src/css/layout.scss'),
@@ -96,9 +116,6 @@ const config: Config = {
 					lastmod: 'date',
 					priority: 0.5,
 					ignorePatterns: ['/contributing/**']
-				},
-				googleTagManager: {
-					containerId: 'GTM-P29SVPM'
 				}
 			} satisfies Preset.Options
 		]
@@ -133,8 +150,10 @@ const config: Config = {
 				href: 'https://fonts.gstatic.com',
 				crossOrigin: 'true'
 			}
-		}
+		},
+		...(isProd ? [googleTagManager] : [])
 	],
+	clientModules: [require.resolve('./src/client-modules/cookie-consent.ts')],
 	themeConfig: {
 		algolia: {
 			appId: 'U7YH0EPYI9',

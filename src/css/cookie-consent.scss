@@ -1,0 +1,63 @@
+/* `html:root` outranks the `:root` defaults of vanilla-cookieconsent regardless of the CSS order. */
+html:root {
+	/* Above the navbar, below the search dialog. */
+	--cc-z-index: var(--ifm-z-index-fixed);
+	--cc-font-family: 'Inter', sans-serif;
+	--cc-modal-border-radius: var(--radius);
+	--cc-btn-border-radius: calc(var(--radius) - 2px);
+
+	--cc-bg: var(--card);
+	--cc-primary-color: var(--card-foreground);
+	--cc-secondary-color: var(--muted-foreground);
+	--cc-link-color: var(--ifm-color-primary);
+	--cc-separator-border-color: var(--border);
+
+	--cc-btn-primary-bg: var(--primary);
+	--cc-btn-primary-color: var(--primary-foreground);
+	--cc-btn-primary-hover-bg: color-mix(in oklab, var(--primary) 90%, transparent);
+	--cc-btn-primary-hover-color: var(--primary-foreground);
+
+	--cc-btn-secondary-bg: var(--secondary);
+	--cc-btn-secondary-color: var(--secondary-foreground);
+	--cc-btn-secondary-hover-bg: var(--accent);
+	--cc-btn-secondary-hover-color: var(--accent-foreground);
+	--cc-btn-secondary-hover-border-color: var(--accent);
+
+	--cc-toggle-off-bg: var(--muted-foreground);
+	--cc-toggle-on-knob-bg: var(--primary-foreground);
+	--cc-toggle-readonly-bg: var(--border);
+	--cc-toggle-readonly-knob-bg: var(--card);
+	--cc-toggle-readonly-knob-icon-color: var(--muted-foreground);
+	--cc-cookie-category-block-bg: var(--muted);
+	--cc-cookie-category-block-border: var(--border);
+	--cc-cookie-category-block-hover-bg: var(--accent);
+	--cc-cookie-category-block-hover-border: var(--border);
+	--cc-cookie-category-expanded-block-hover-bg: var(--accent);
+	--cc-footer-border-color: var(--border);
+}
+
+/* The library sets this too, but cssnano drops it from the production build as a duplicate. */
+html:root #cc-main button {
+	box-sizing: border-box;
+}
+
+html[data-theme='dark']:root {
+	/* The primary colour is too dark to read on the dark card. */
+	--cc-link-color: var(--ifm-color-primary-lighter);
+}
+
+/* Underlined at all times, not only on hover. */
+html:root #cc-main .cc__link {
+	background-size: 100% 1px;
+}
+
+/* The open mobile menu needs the space that the banner takes up. */
+body:has(.navbar-sidebar--show) #cc-main .cm {
+	display: none;
+}
+
+@media print {
+	#cc-main {
+		display: none;
+	}
+}

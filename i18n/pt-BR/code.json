@@ -556,5 +556,61 @@
   "theme.SearchModal.footer.backToSearchText": {
     "message": "Back to search",
     "description": "The back to search text for footer"
+  },
+  "cookieConsent.accept": {
+    "message": "Aceitar",
+    "description": "The button that accepts all cookies"
+  },
+  "cookieConsent.reject": {
+    "message": "Recusar",
+    "description": "The button that rejects all optional cookies"
+  },
+  "cookieConsent.banner.title": {
+    "message": "Podemos usar cookies de análise?",
+    "description": "The title of the cookie banner"
+  },
+  "cookieConsent.banner.description": {
+    "message": "Eles mostram quais páginas da documentação são lidas, e assim sabemos o que melhorar. O Google Analytics e o Yandex Metrica ficam desativados até você aceitar, e você pode mudar sua escolha a qualquer momento no rodapé.",
+    "description": "The text of the cookie banner"
+  },
+  "cookieConsent.banner.settings": {
+    "message": "Configurações",
+    "description": "The button in the cookie banner that opens the cookie settings"
+  },
+  "cookieConsent.settings.title": {
+    "message": "Configurações de cookies",
+    "description": "The title of the cookie settings and the footer button"
+  },
+  "cookieConsent.settings.save": {
+    "message": "Salvar",
+    "description": "The button that saves the cookie settings"
+  },
+  "cookieConsent.settings.close": {
+    "message": "Fechar",
+    "description": "The ARIA label of the button that closes the cookie settings"
+  },
+  "cookieConsent.necessary.title": {
+    "message": "Necessários",
+    "description": "The title of the necessary cookies category"
+  },
+  "cookieConsent.necessary.description": {
+    "message": "Guardam a escolha que você faz aqui, o tema do site, os avisos fechados e suas buscas recentes.",
+    "description": "The description of the necessary cookies category"
+  },
+  "cookieConsent.analytics.title": {
+    "message": "Análise",
+    "description": "The title of the analytics cookies category"
+  },
+  "cookieConsent.analytics.description": {
+    "message": "O Google Analytics e o Yandex Metrica contam as visitas e mostram quais páginas são lidas. O Yandex Metrica também pode gravar a rolagem, os cliques e os movimentos do mouse na página. Para isso, eles usam os cookies _ga, _ga_* e _ym_*, que duram até 2 anos. {link} · {yandexLink}",
+    "description": "The description of the analytics cookies category. {link} is cookieConsent.analytics.link, {yandexLink} is cookieConsent.analytics.yandexLink"
+  },
+  "cookieConsent.analytics.link": {
+    "message": "Como o Google usa esses dados",
+    "description": "The link to the Google page about data usage in the analytics category"
+  },
+  "cookieConsent.analytics.yandexLink": {
+    "message": "Como o Yandex usa esses dados",
+    "description": "The link to the Yandex page about data usage in the analytics category"
   }
 }
