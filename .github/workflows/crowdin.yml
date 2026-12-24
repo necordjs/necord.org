@@ -4,13 +4,24 @@ on:
   push:
     branches: [ master ]
   workflow_dispatch:
+    inputs:
+      since:
+        description: 'Upload the translations edited after this commit (default: the last successful run)'
+        required: false
   schedule:
     - cron: '0 0 * * *' # every day at 00:00
 
+# An older run finishing last would remove the strings that a newer one has just uploaded
+concurrency:
+  group: crowdin
+  cancel-in-progress: false
+
 jobs:
   synchronize-with-crowdin:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: write
       pull-requests: write
     steps:
@@ -30,12 +41,47 @@ jobs:
       - name: Write Docusaurus translations
         run: npm run translations:write
 
-      - name: crowdin action
+      - name: Collect translations edited in the repository
+        id: edited
+        run: |
+          # Counting from the last successful run, a failed one doesn't lose any translations
+          since="${SINCE:-$(gh run list --workflow crowdin.yml --branch master --status success --limit 1 --json headSha --jq '.[0].headSha')}"
+          git fetch --quiet --unshallow origin "$GITHUB_SHA"
+          node .github/scripts/edited-translations.mjs "$since" edited-translations
+          if [ -d edited-translations ]; then echo 'found=true' >> "$GITHUB_OUTPUT"; fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SINCE: ${{ inputs.since }}
+
+      - name: Upload sources
         uses: crowdin/github-action@v3
         with:
           upload_sources: true
-          upload_translations: false
-          auto_approve_imported: false
+          config: ./crowdin.yml
+        env:
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+
+      # Without the approval the pull request below would revert them to English
+      - name: Upload and approve edited translations
+        if: steps.edited.outputs.found
+        uses: crowdin/github-action@v3
+        with:
+          upload_sources: false
+          upload_translations: true
+          auto_approve_imported: true
+          base_path: edited-translations
+          config: ./crowdin.yml
+        env:
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+
+      # The next step commits everything in the working directory
+      - name: Remove collected translations
+        run: rm -rf edited-translations
+
+      - name: Download translations
+        uses: crowdin/github-action@v3
+        with:
+          upload_sources: false
           download_translations: true
           localization_branch_name: crowdin/translations
           create_pull_request: true
