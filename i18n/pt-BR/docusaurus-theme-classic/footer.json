@@ -70,5 +70,9 @@
   "link.item.label.NPM": {
     "message": "NPM",
     "description": "The label of footer link with label=NPM linking to https://www.npmjs.com/org/necord"
+  },
+  "link.item.label.Cookie settings": {
+    "message": "Configurações de cookies",
+    "description": "The label of footer link with label=Cookie settings linking to #cookie-settings"
   }
 }

@@ -347,7 +347,9 @@ const config: Config = {
 					title: 'More',
 					items: [
 						{ label: 'Blog', href: '/blog' },
-						{ label: 'Changelog', href: 'https://github.com/necordjs/necord/releases' }
+						{ label: 'Changelog', href: 'https://github.com/necordjs/necord/releases' },
+						// Opens the cookie settings, see src/theme/Footer/LinkItem
+						{ label: 'Cookie settings', href: '#cookie-settings' }
 					]
 				},
 				{

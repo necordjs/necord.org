@@ -579,7 +579,7 @@
   },
   "cookieConsent.settings.title": {
     "message": "Configurações de cookies",
-    "description": "The title of the cookie settings and the footer button"
+    "description": "The title of the cookie settings"
   },
   "cookieConsent.settings.save": {
     "message": "Salvar",

@@ -96,7 +96,7 @@ if (ExecutionEnvironment.canUseDOM) {
 						title: translate({
 							id: 'cookieConsent.settings.title',
 							message: 'Cookie settings',
-							description: 'The title of the cookie settings and the footer button'
+							description: 'The title of the cookie settings'
 						}),
 						acceptAllBtn,
 						acceptNecessaryBtn,
