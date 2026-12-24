@@ -121,7 +121,7 @@ if (ExecutionEnvironment.canUseDOM) {
 								description: translate({
 									id: 'cookieConsent.necessary.description',
 									message:
-										'Remembers the choice you make here, your site theme, the announcements you closed and your recent searches.',
+										'Remembers the choice you make here, your language and site theme, the announcements you closed and your recent searches.',
 									description: 'The description of the necessary cookies category'
 								}),
 								linkedCategory: 'necessary'

@@ -2,11 +2,13 @@ import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type { Options as DocsOptions } from '@docusaurus/plugin-content-docs';
 import { themes } from 'prism-react-renderer';
+import { detectLocale } from './src/scripts/detect-locale';
 
 const lightCodeTheme = themes.github;
 const darkCodeTheme = themes.oceanicNext;
 
 const defaultLocale = 'en';
+const locales = ['en', 'ru', 'pt-BR', 'fr'];
 const isDev = process.env.NODE_ENV === 'development' || !process.env.NODE_ENV;
 const isPreview = process.env.NODE_ENV === 'preview';
 const isProd = process.env.NODE_ENV === 'production';
@@ -31,6 +33,15 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-P29SVPM');`
+};
+
+const localeDetector = {
+	tagName: 'script',
+	attributes: {
+		// Keeps Cloudflare Rocket Loader from delaying the script until the page is shown
+		'data-cfasync': 'false'
+	},
+	innerHTML: `(${detectLocale})(${JSON.stringify(locales)}, ${JSON.stringify(defaultLocale)});`
 };
 
 const config: Config = {
@@ -151,7 +162,7 @@ const config: Config = {
 				crossOrigin: 'true'
 			}
 		},
-		...(isProd ? [googleTagManager] : [])
+		...(isProd ? [localeDetector, googleTagManager] : [])
 	],
 	clientModules: [require.resolve('./src/client-modules/cookie-consent.ts')],
 	themeConfig: {
@@ -419,7 +430,7 @@ const config: Config = {
 	],
 	i18n: {
 		defaultLocale,
-		locales: ['en', 'ru', 'pt-BR', 'fr'],
+		locales,
 		path: 'i18n'
 	}
 };

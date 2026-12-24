@@ -594,7 +594,7 @@
     "description": "The title of the necessary cookies category"
   },
   "cookieConsent.necessary.description": {
-    "message": "Guardam a escolha que você faz aqui, o tema do site, os avisos fechados e suas buscas recentes.",
+    "message": "Guardam a escolha que você faz aqui, o idioma e o tema do site, os avisos fechados e suas buscas recentes.",
     "description": "The description of the necessary cookies category"
   },
   "cookieConsent.analytics.title": {
