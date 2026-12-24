@@ -2,17 +2,47 @@ import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type { Options as DocsOptions } from '@docusaurus/plugin-content-docs';
 import { themes } from 'prism-react-renderer';
+import { detectLocale } from './src/scripts/detect-locale';
 
 const lightCodeTheme = themes.github;
 const darkCodeTheme = themes.oceanicNext;
 
 const defaultLocale = 'en';
+const locales = ['en', 'ru', 'pt-BR', 'fr'];
 const isDev = process.env.NODE_ENV === 'development' || !process.env.NODE_ENV;
 const isPreview = process.env.NODE_ENV === 'preview';
 const isProd = process.env.NODE_ENV === 'production';
 const isGHPages = process.env.DEPLOY_TARGET === 'gh-pages';
 
 const copyright = `Copyright © 2021—${new Date().getFullYear()} • Built by <a target="_blank" href="https://github.com/SocketSomeone">Alexey Filippov</a> and <a target="_blank" href="https://github.com/SocketSomeone/necord/graphs/contributors">Others</a> with 💖`;
+
+// Stays inert as `text/plain` until the visitor accepts analytics in the cookie banner,
+// see src/client-modules/cookie-consent.ts. The `googleTagManager` option of the preset
+// cannot be used instead, as it loads GTM for everyone.
+const googleTagManager = {
+	tagName: 'script',
+	attributes: {
+		type: 'text/plain',
+		'data-category': 'analytics'
+	},
+	innerHTML: `window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P29SVPM');`
+};
+
+const localeDetector = {
+	tagName: 'script',
+	attributes: {
+		// Keeps Cloudflare Rocket Loader from delaying the script until the page is shown
+		'data-cfasync': 'false'
+	},
+	innerHTML: `(${detectLocale})(${JSON.stringify(locales)}, ${JSON.stringify(defaultLocale)});`
+};
 
 const config: Config = {
 	title: 'Necord',
@@ -85,6 +115,7 @@ const config: Config = {
 					customCss: [
 						require.resolve('./src/css/admonition.scss'),
 						require.resolve('./src/css/algolia.scss'),
+						require.resolve('./src/css/cookie-consent.scss'),
 						require.resolve('./src/css/custom.scss'),
 						require.resolve('./src/css/font.scss'),
 						require.resolve('./src/css/layout.scss'),
@@ -96,9 +127,6 @@ const config: Config = {
 					lastmod: 'date',
 					priority: 0.5,
 					ignorePatterns: ['/contributing/**']
-				},
-				googleTagManager: {
-					containerId: 'GTM-P29SVPM'
 				}
 			} satisfies Preset.Options
 		]
@@ -133,8 +161,10 @@ const config: Config = {
 				href: 'https://fonts.gstatic.com',
 				crossOrigin: 'true'
 			}
-		}
+		},
+		...(isProd ? [localeDetector, googleTagManager] : [])
 	],
+	clientModules: [require.resolve('./src/client-modules/cookie-consent.ts')],
 	themeConfig: {
 		algolia: {
 			appId: 'U7YH0EPYI9',
@@ -317,7 +347,9 @@ const config: Config = {
 					title: 'More',
 					items: [
 						{ label: 'Blog', href: '/blog' },
-						{ label: 'Changelog', href: 'https://github.com/necordjs/necord/releases' }
+						{ label: 'Changelog', href: 'https://github.com/necordjs/necord/releases' },
+						// Opens the cookie settings, see src/theme/Footer/LinkItem
+						{ label: 'Cookie settings', href: '#cookie-settings' }
 					]
 				},
 				{
@@ -327,6 +359,16 @@ const config: Config = {
 						{
 							className: 'footer__opencollective',
 							html: `<a href="https://opencollective.com/necord" target="_blank"><img src="https://opencollective.com/necord/backers.svg?width=500" alt="Backers" /></a>`
+						}
+					]
+				},
+				{
+					title: 'Powered by',
+					items: [
+						{
+							className: 'footer__logos',
+							html: `<a href="https://crowdin.com" target="_blank" rel="noopener noreferrer" title="Crowdin"><img class="dark:hidden" src="/img/powered-by/crowdin-dark.svg" alt="Crowdin" height="24" loading="lazy" /><img class="hidden dark:block" src="/img/powered-by/crowdin-white.svg" alt="Crowdin" height="24" loading="lazy" /></a>
+<a href="https://pages.cloudflare.com" target="_blank" rel="noopener noreferrer" title="Cloudflare Pages"><img src="/img/powered-by/cloudflare.svg" alt="Cloudflare Pages" height="24" loading="lazy" /></a>`
 						}
 					]
 				}
@@ -400,7 +442,7 @@ const config: Config = {
 	],
 	i18n: {
 		defaultLocale,
-		locales: ['en', 'ru', 'pt-BR', 'fr'],
+		locales,
 		path: 'i18n'
 	}
 };

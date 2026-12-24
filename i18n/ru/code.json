@@ -556,5 +556,61 @@
   "theme.SearchModal.footer.backToSearchText": {
     "message": "Back to search",
     "description": "The back to search text for footer"
+  },
+  "cookieConsent.accept": {
+    "message": "Принять",
+    "description": "The button that accepts all cookies"
+  },
+  "cookieConsent.reject": {
+    "message": "Отклонить",
+    "description": "The button that rejects all optional cookies"
+  },
+  "cookieConsent.banner.title": {
+    "message": "Можно использовать аналитические cookies?",
+    "description": "The title of the cookie banner"
+  },
+  "cookieConsent.banner.description": {
+    "message": "Они показывают, какие страницы документации читают, и мы понимаем, что улучшить. Google Analytics и Яндекс Метрика не включатся, пока вы не согласитесь, а изменить решение можно в любой момент внизу страницы.",
+    "description": "The text of the cookie banner"
+  },
+  "cookieConsent.banner.settings": {
+    "message": "Настройки",
+    "description": "The button in the cookie banner that opens the cookie settings"
+  },
+  "cookieConsent.settings.title": {
+    "message": "Настройки cookies",
+    "description": "The title of the cookie settings"
+  },
+  "cookieConsent.settings.save": {
+    "message": "Сохранить",
+    "description": "The button that saves the cookie settings"
+  },
+  "cookieConsent.settings.close": {
+    "message": "Закрыть",
+    "description": "The ARIA label of the button that closes the cookie settings"
+  },
+  "cookieConsent.necessary.title": {
+    "message": "Необходимые",
+    "description": "The title of the necessary cookies category"
+  },
+  "cookieConsent.necessary.description": {
+    "message": "Запоминают ваш выбор здесь, язык и тему сайта, закрытые объявления и историю поиска.",
+    "description": "The description of the necessary cookies category"
+  },
+  "cookieConsent.analytics.title": {
+    "message": "Аналитика",
+    "description": "The title of the analytics cookies category"
+  },
+  "cookieConsent.analytics.description": {
+    "message": "Google Analytics и Яндекс Метрика считают посещения и показывают нам, какие страницы читают. Яндекс Метрика также может записывать прокрутку, клики и движения мыши на странице. Для этого они сохраняют cookies _ga, _ga_* и _ym_* на срок до 2 лет. {link} · {yandexLink}",
+    "description": "The description of the analytics cookies category. {link} is cookieConsent.analytics.link, {yandexLink} is cookieConsent.analytics.yandexLink"
+  },
+  "cookieConsent.analytics.link": {
+    "message": "Как Google использует эти данные",
+    "description": "The link to the Google page about data usage in the analytics category"
+  },
+  "cookieConsent.analytics.yandexLink": {
+    "message": "Как Яндекс использует эти данные",
+    "description": "The link to the Yandex page about data usage in the analytics category"
   }
 }
