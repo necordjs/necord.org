@@ -8,8 +8,8 @@ import { dirname, join } from 'node:path';
 
 const [since, output] = process.argv.slice(2);
 
-// These commits come from Crowdin itself
-const CROWDIN_AUTHOR = 'github-actions[bot]';
+// Authors of the commits with translations from Crowdin: a squashed pull request and its original commits
+const CROWDIN_AUTHORS = ['github-actions[bot]', 'Crowdin Bot'];
 
 const git = (...args) =>
 	execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1024 ** 3 })
@@ -21,35 +21,33 @@ const readMessages = (commit, file) =>
 		? JSON.parse(git('show', `${commit}:${file}`).join('\n'))
 		: {};
 
+// For each file, the messages that Crowdin had before they were edited in the repository
 const edited = new Map();
 
-for (const line of git('log', '--first-parent', '--format=%H %an', `${since}..HEAD`)) {
-	const commit = line.slice(0, line.indexOf(' '));
+for (const line of git('log', '--reverse', '--no-merges', '--format=%H %an', `${since}..HEAD`)) {
+	const [commit] = line.split(' ', 1);
+	const author = line.slice(commit.length + 1);
+	const range = [`${commit}^`, commit];
 
-	if (line.endsWith(` ${CROWDIN_AUTHOR}`)) continue;
+	for (const file of git('diff', '--name-only', ...range, '--', 'i18n/*.json', ':!i18n/en')) {
+		const [before, after] = range.map(revision => readMessages(revision, file));
+		const originals = edited.get(file) ?? new Map();
 
-	const files = git(
-		'diff',
-		'--name-only',
-		'--no-renames',
-		`${commit}^`,
-		commit,
-		'--',
-		'i18n/*.json',
-		':!i18n/en'
-	);
+		for (const key of Object.keys(after)) {
+			if (after[key].message === before[key]?.message) continue;
 
-	for (const file of files) {
-		const before = readMessages(`${commit}^`, file);
-		const after = readMessages(commit, file);
-		const keys = Object.keys(after).filter(key => after[key].message !== before[key]?.message);
+			if (CROWDIN_AUTHORS.includes(author)) originals.delete(key);
+			else if (!originals.has(key)) originals.set(key, before[key]?.message);
+		}
 
-		edited.set(file, new Set([...(edited.get(file) ?? []), ...keys]));
+		edited.set(file, originals);
 	}
 }
 
-for (const [file, keys] of edited) {
-	const messages = Object.entries(readMessages('HEAD', file)).filter(([key]) => keys.has(key));
+for (const [file, originals] of edited) {
+	const messages = Object.entries(readMessages('HEAD', file)).filter(
+		([key, { message }]) => originals.has(key) && originals.get(key) !== message
+	);
 
 	if (!messages.length) continue;
 

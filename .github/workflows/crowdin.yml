@@ -11,8 +11,14 @@ on:
   schedule:
     - cron: '0 0 * * *' # every day at 00:00
 
+# An older run finishing last would remove the strings that a newer one has just uploaded
+concurrency:
+  group: crowdin
+  cancel-in-progress: false
+
 jobs:
   synchronize-with-crowdin:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -73,7 +79,6 @@ jobs:
         run: rm -rf edited-translations
 
       - name: Download translations
-        if: github.ref == 'refs/heads/master'
         uses: crowdin/github-action@v3
         with:
           upload_sources: false
